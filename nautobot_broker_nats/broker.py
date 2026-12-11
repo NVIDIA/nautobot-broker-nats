@@ -7,8 +7,8 @@ import time
 
 import dictdiffer
 from django.db.models.signals import post_delete, post_save
-from nautobot.core.events import EventBroker
 import meteorjson
+from nautobot.core.events import EventBroker
 
 from .client import NATS
 
