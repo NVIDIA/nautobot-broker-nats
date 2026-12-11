@@ -6,6 +6,7 @@ authors     = [
 dependencies = [
     "dictdiffer>=0.9.0,<0.10.0",
     "djlint>=1.36.4,<2.0.0",
+    "meteorjson>=3.13.0,<4.0.0",
     "nats-py>=2.10.0,<3.0.0",
     "nkeys>=0.2.1,<0.3.0",
     "shell>=1.0.1,<2.0.0",

@@ -5,13 +5,13 @@
 import asyncio
 import atexit
 import concurrent.futures
-import json
 import os
 import threading
 import typing
 import uuid
 import weakref
 
+import meteorjson
 import nats
 
 from .log import log
@@ -321,7 +321,7 @@ class NATS:
         if self._pid != os.getpid():
             self._reset_after_fork()
 
-        msg = json.dumps(data, default=str, separators=(",", ":")).encode()
+        msg = meteorjson.dumps(data, default=lambda obj: str(obj))
 
         with self._publish_lock:
             self._run(self._publish(msg), timeout=self.publish_timeout)
