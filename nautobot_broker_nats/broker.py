@@ -8,7 +8,7 @@ import time
 import dictdiffer
 from django.db.models.signals import post_delete, post_save
 from nautobot.core.events import EventBroker
-import orjson
+import meteorjson
 
 from .client import NATS
 
@@ -90,7 +90,7 @@ class NATSEventBroker(EventBroker):
 
         # The payload is serialized JSON, and will no longer be necessary when
         # this is resolved: https://github.com/nautobot/nautobot/issues/6807
-        data = orjson.loads(payload)
+        data = meteorjson.loads(payload)
 
         # Retrieve the record.
         if event == "create" or event == "update":

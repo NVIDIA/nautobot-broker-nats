@@ -11,8 +11,8 @@ import typing
 import uuid
 import weakref
 
+import meteorjson
 import nats
-import orjson
 
 from .log import log
 
@@ -321,7 +321,7 @@ class NATS:
         if self._pid != os.getpid():
             self._reset_after_fork()
 
-        msg = orjson.dumps(data, default=lambda obj: str(obj))
+        msg = meteorjson.dumps(data, default=lambda obj: str(obj))
 
         with self._publish_lock:
             self._run(self._publish(msg), timeout=self.publish_timeout)
